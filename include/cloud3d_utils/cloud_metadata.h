@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-#include <ars/definitions.h>
+//#include <ars/definitions.h>
 
 #include <cloud3d_utils/types.h>
 

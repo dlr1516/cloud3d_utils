@@ -1,4 +1,5 @@
 #include <rofl/common/param_map.h>
+#include <rofl/common/macros.h>
 #include <cloud3d_utils/cloud_metadata.h>
 #include <rofl/common/io.h>
 #include <eigen3/Eigen/Dense>
@@ -40,13 +41,13 @@ void CloudMetadata::read(std::istream& is) {
     transform = Transform3::Identity();
     transform.prerotate(Eigen::Quaternionf(qw, qx, qy, qz));
     transform.pretranslate(Eigen::Vector3f(tx, ty, tz));
-    ARS_PRINT("transform: \n" << transform.matrix());
+    ROFL_MSG("transform: \n" << transform.matrix());
 }
 
 void CloudMetadata::read(const std::string& filename) {
     std::ifstream file(filename);
     if (!file) {
-        ARS_ERROR("Cannot read file \"" << filename << "\"");
+        ROFL_ERR("Cannot read file \"" << filename << "\"");
         return;
     }
     read(file);
@@ -60,7 +61,7 @@ void CloudMetadata::write(std::ostream& os) const {
     Eigen::Matrix3f rot = transform.rotation();
     Eigen::Quaternionf q(rot);
 
-    ARS_PRINT("cloud transformation\n"
+    ROFL_MSG("cloud transformation\n"
               << transform.matrix() << "\ntranslation " << t.transpose()
               << "\nrotation: quaternion w " << q.w() << " x " << q.x() << " y "
               << q.y() << " z " << q.z() << "\nrotation matrix\n"
@@ -83,7 +84,7 @@ void CloudMetadata::write(std::ostream& os) const {
 void CloudMetadata::write(const std::string& filename) const {
     std::ofstream file(filename);
     if (!file) {
-        ARS_ERROR("Cannot write file \"" << filename << "\"");
+        ROFL_ERR("Cannot write file \"" << filename << "\"");
         return;
     }
     write(file);

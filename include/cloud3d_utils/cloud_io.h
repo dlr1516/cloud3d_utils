@@ -110,7 +110,7 @@ int writeCsv(const std::string& filename, const PointCloudType& cloud);
 
 /**
  * @brief Converts the input point cloud into a vector of points, which is
- * the type used by ARS.
+ * the type for vectors (Eigen library).
  *
  * @param cloud
  * @param points
@@ -120,7 +120,7 @@ void convertCloudToPoints(const PointCloudType& cloud,
 
 /**
  * @brief Converts the input point cloud into a vector of points with double
- * coordinates, which is the type used by ARS.
+ * coordinates, which is the type  for vectors (Eigen library).
  *
  * @param cloud
  * @param points

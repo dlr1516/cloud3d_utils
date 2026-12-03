@@ -147,7 +147,7 @@ int main(int argc, char** argv) {
     //                 .lexically_normal()
     //                 .remove_filename()
     //                 .parent_path();
-    ARS_VAR4(dirIn, pathDirIn, pathDirIn.parent_path(), pathDirIn.stem());
+    ROFL_VAR4(dirIn, pathDirIn, pathDirIn.parent_path(), pathDirIn.stem());
     std::filesystem::path pathDirOut;
     if (dirOut == "") {
         pathDirOut = pathDirIn.parent_path();
@@ -191,7 +191,7 @@ int main(int argc, char** argv) {
                 createAndSave(cloudOut, cloudData, pathDirOut);
             }
         } else {
-            ARS_ERROR("Unupported cloud format for file \"" << cloudFilenames[i]
+            ROFL_ERR("Unupported cloud format for file \"" << cloudFilenames[i]
                                                             << "\"")
         }
     }
@@ -227,7 +227,7 @@ void createAndSave(cloud3d_utils::PointCloudType::Ptr& cloudOut,
     cloud3d_utils::transformCloud(cloudOut, cloudData.transform, cloudTmp);
     cloudOut->swap(*cloudTmp);
 
-    ARS_VAR1(cloudData.transform.matrix());
+    ROFL_VAR1(cloudData.transform.matrix());
     // Applies distortion transformations if enabled
     if (cloudData.noiseSigma > 0.0f) {
         // cloud3d_utils::applyNoiseCloud(cloudOut, cloudData.noiseSigma,
