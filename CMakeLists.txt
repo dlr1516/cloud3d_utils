@@ -38,7 +38,7 @@ endif()
 # include directories
 include_directories(include)
 
-# Creates an ars3d_test library (many applications share these methods)
+# Creates an cloud3d_utils library (many applications share these methods)
 add_library(cloud3d_utils
   src/cloud_io.cpp
   src/cloud_transform.cpp
